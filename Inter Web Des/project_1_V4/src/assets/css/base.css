@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Base & Reset Styles (V4 Vue 3)
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: var(--font-family, Arial, Helvetica, sans-serif);
+  background: var(--bg-app, #111315);
+  color: var(--text-main, #e6e6e6);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.main-content.wide {
+  align-items: flex-start;
+  padding: 40px 30px;
+}

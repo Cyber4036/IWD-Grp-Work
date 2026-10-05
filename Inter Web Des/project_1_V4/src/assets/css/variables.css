@@ -1,0 +1,47 @@
+/* ==========================================================================
+   IRMS - Design System Variables (V4 Vue 3)
+   ========================================================================== */
+
+:root {
+  --bg-app: #111315;
+  --bg-header: #181a1d;
+  --bg-sidebar: #151719;
+  --bg-card: #1c1f22;
+  --bg-input: #24282c;
+  --bg-input-focus: #2c3137;
+  --bg-row-hover: #22262a;
+
+  --color-gold: #d6a84f;
+  --color-gold-hover: #c59843;
+  --color-gold-muted: #5c4a28;
+  --color-gold-subtle: rgba(214, 168, 79, 0.12);
+
+  --color-success: #38bdf8;
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.15);
+  --color-danger-border: #7f1d1d;
+  --color-warning: #fbbf24;
+
+  --text-main: #e6e6e6;
+  --text-heading: #eeeeee;
+  --text-muted: #8f949a;
+  --text-subtle: #92979d;
+  --text-dim: #777c82;
+  --text-dark: #17191b;
+
+  --border-subtle: #292d31;
+  --border-card: #34383d;
+  --border-input: #3a3f44;
+  --border-focus: #d6a84f;
+
+  --font-family: Arial, Helvetica, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 25px 60px rgba(0, 0, 0, 0.7);
+
+  --transition-fast: 0.2s ease;
+}

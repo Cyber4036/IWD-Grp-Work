@@ -1,0 +1,13 @@
+/* ==========================================================================
+   IRMS - Modular CSS Master Entry
+   Breaks monolithic CSS into modular, maintainable stylesheets.
+   ========================================================================== */
+
+@import url("./variables.css");
+@import url("./base.css");
+@import url("./header.css");
+@import url("./sidebar.css");
+@import url("./forms.css");
+@import url("./table.css");
+@import url("./modal.css");
+@import url("./footer.css");

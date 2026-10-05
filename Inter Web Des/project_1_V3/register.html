@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRMS - Create Account</title>
+
+  <!-- Modular CSS stylesheet bundle -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">
+      <h1>IRMS</h1>
+      <span>Iduka Ryajye MS</span>
+    </a>
+
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <h2>Start managing your shop today.</h2>
+        <p>
+          Create your account and keep track of your
+          products, stock levels, sales and business
+          activities in one place.
+        </p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="login-container">
+        <h2>Create an account</h2>
+        <p class="subtitle">
+          Register to start managing your shop.
+        </p>
+
+        <!-- Inline alert for validation / feedback -->
+        <div id="register_alert" class="form-alert"></div>
+
+        <form id="register_form">
+          <div class="form-group">
+            <label for="full_name">Full name</label>
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              placeholder="Enter your full name"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="user_contact">Email or phone number</label>
+            <input
+              type="text"
+              id="user_contact"
+              name="user_contact"
+              placeholder="Enter your email or phone number"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="user_password">Password</label>
+            <input
+              type="password"
+              id="user_password"
+              name="user_password"
+              placeholder="Create a password (min. 6 characters)"
+              required
+              minlength="6"
+              autocomplete="new-password"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password">Confirm password</label>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              placeholder="Confirm your password"
+              required
+              autocomplete="new-password"
+            >
+          </div>
+
+          <button class="sign-in-btn" type="submit">
+            Create account
+          </button>
+
+          <div class="divider">
+            <span>or</span>
+          </div>
+
+          <button
+            class="register-btn"
+            type="button"
+            onclick="window.location.href='index.html'"
+          >
+            Sign in
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+    
+      <!-- Column 1: Brand Summary -->
+      <div class="footer-col">
+        <div class="logo">
+          <h1>IRMS</h1>
+          <span>Iduka Ryajye MS</span>
+        </div>
+        <p class="footer-description">
+          Simplifying inventory management and sales tracking for small and medium businesses.
+        </p>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact & Support -->
+      <div class="footer-col">
+        <h4>Contact & Support</h4>
+        <ul>
+          <li><a href="mailto:support@irms.com">support@irms.com</a></li>
+          <li><a href="tel:+250780000000">+250 780 000 000</a></li>
+          <li><span>Kigali, Rwanda</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar: Copyright & Legal -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 IRMS - Iduka Ryajye MS. All rights reserved.</p>
+
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <span>•</span>
+        <a href="#">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Simulated backend & Auth handler -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+
+</html>

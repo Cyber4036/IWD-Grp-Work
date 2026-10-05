@@ -1,0 +1,13 @@
+/* ==========================================================================
+   IRMS - Master CSS Bundle (V4 Vue 3)
+   Breaks down stylesheets into maintainable modules
+   ========================================================================== */
+
+@import './variables.css';
+@import './base.css';
+@import './header.css';
+@import './sidebar.css';
+@import './forms.css';
+@import './table.css';
+@import './modal.css';
+@import './footer.css';
