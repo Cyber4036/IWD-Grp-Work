@@ -3,11 +3,49 @@
  * Integrates sessionStorage & localStorage with Login/Register forms.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+// Route guard: Redirect logged-in users away from guest-only pages (login & register)
+if (guardGuestPages()) {
+  // Page is redirecting to products.html
+} else {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuth);
+  } else {
+    initAuth();
+  }
+}
+
+// Ensure pages restored via browser history/bfcache also enforce the guard
+window.addEventListener('pageshow', () => {
+  guardGuestPages();
+});
+
+function initAuth() {
+  if (guardGuestPages()) return;
   setupHeaderSession();
   setupLoginForm();
   setupRegisterForm();
-});
+}
+
+/**
+ * Route guard: Prevents logged-in users from visiting guest-only pages (login and register)
+ */
+function guardGuestPages() {
+  const session = window.irmsStorage ? window.irmsStorage.getSession() : null;
+  if (!session || !session.fullName) return false;
+
+  const path = window.location.pathname.toLowerCase();
+  const isProducts = path.endsWith('products.html') || !!document.getElementById('products_table_body');
+  if (isProducts) return false;
+
+  const isLogin = path.endsWith('index.html') || path.endsWith('/') || path === '' || !!document.getElementById('login_form');
+  const isRegister = path.endsWith('register.html') || !!document.getElementById('register_form');
+
+  if (isLogin || isRegister) {
+    window.location.replace('products.html');
+    return true;
+  }
+  return false;
+}
 
 function setupHeaderSession() {
   const session = window.irmsStorage ? window.irmsStorage.getSession() : null;
@@ -20,6 +58,22 @@ function setupHeaderSession() {
   if (existingMenu) existingMenu.remove();
 
   if (session && session.fullName) {
+    // Hide/remove Register link from navbar when logged in
+    const registerLinks = navbar.querySelectorAll('a[href*="register.html"]');
+    registerLinks.forEach(link => link.remove());
+
+    // Update Home and Logo links to point to products.html when logged in
+    const homeLinks = navbar.querySelectorAll('a[href*="index.html"]');
+    homeLinks.forEach(link => link.setAttribute('href', 'products.html'));
+
+    const header = navbar.closest('.header') || navbar.parentElement;
+    if (header) {
+      const logoLink = header.querySelector('a.logo[href*="index.html"]');
+      if (logoLink) {
+        logoLink.setAttribute('href', 'products.html');
+      }
+    }
+
     const userMenu = document.createElement('div');
     userMenu.className = 'user-menu';
 

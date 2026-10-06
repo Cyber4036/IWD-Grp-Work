@@ -7,6 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductsPage();
 });
 
+window.addEventListener('pageshow', () => {
+  const session = window.irmsStorage ? window.irmsStorage.getSession() : null;
+  if (!session) {
+    window.location.replace('index.html');
+  }
+});
+
 let currentEditingId = null;
 
 function initProductsPage() {
