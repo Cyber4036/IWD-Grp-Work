@@ -147,26 +147,6 @@ body.modal-open {
   font-size: 14px;
 }
 
-/* Confirm Delete Modal specifics */
-.confirm-dialog {
-  max-width: 440px;
-  text-align: center;
-}
-
-.confirm-dialog .modal-body {
-  padding: 30px 24px 20px 24px;
-  flex: initial;
-}
-
-.confirm-dialog p {
-  color: var(--text-main, #e6e6e6);
-  font-size: 15px;
-  margin-top: 10px;
-}
-
-.confirm-dialog .modal-footer {
-  justify-content: center;
-}
 
 @media (max-width: 640px) {
   .modal-backdrop {

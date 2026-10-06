@@ -85,23 +85,9 @@
   background: var(--bg-input-focus, #2c3137);
 }
 
-.form-group.has-error input {
-  border-color: var(--color-danger, #f87171);
-}
-
-.field-error {
-  color: var(--color-danger, #f87171);
-  font-size: 12px;
-  margin-top: 5px;
-  display: none;
-}
-
-.form-group.has-error .field-error {
-  display: block;
-}
-
-/* Buttons */
-button {
+/* Buttons & Link Buttons */
+button,
+a.register-btn {
   width: 100%;
   padding: 13px;
   border-radius: var(--radius-md, 6px);
@@ -114,6 +100,7 @@ button {
   justify-content: center;
   gap: 8px;
   border: none;
+  text-decoration: none;
 }
 
 /* Main button */

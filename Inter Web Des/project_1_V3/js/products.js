@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 let currentEditingId = null;
-let currentDeletingId = null;
 
 function initProductsPage() {
   const session = window.irmsStorage ? window.irmsStorage.getSession() : null;
@@ -20,7 +19,6 @@ function initProductsPage() {
   renderProducts();
   setupFilterAndSearch();
   setupProductModal();
-  setupDeleteModal();
 }
 
 /**
@@ -149,7 +147,10 @@ function renderProducts() {
     const deleteBtn = tr.querySelector('.btn-delete');
 
     editBtn.addEventListener('click', () => openEditProductModal(p.id));
-    deleteBtn.addEventListener('click', () => openDeleteConfirmModal(p.id));
+    deleteBtn.addEventListener('click', () => {
+      window.irmsStorage.deleteProduct(p.id);
+      renderProducts();
+    });
 
     tableBody.appendChild(tr);
   });
@@ -332,22 +333,18 @@ function saveProductModal() {
 
   // Validations
   if (!name) {
-    window.showToast('Please enter a product name.', 'error');
     return;
   }
 
   if (!category) {
-    window.showToast('Please select or specify a category.', 'error');
     return;
   }
 
   if (isNaN(initialQty) || initialQty < 0 || isNaN(currentQty) || currentQty < 0) {
-    window.showToast('Quantities must be non-negative whole numbers.', 'error');
     return;
   }
 
   if (isNaN(cost) || cost < 0 || isNaN(sellingPrice) || sellingPrice < 0) {
-    window.showToast('Cost and Selling price must be non-negative numbers.', 'error');
     return;
   }
 
@@ -363,16 +360,10 @@ function saveProductModal() {
 
   if (currentEditingId) {
     // Update
-    const result = window.irmsStorage.updateProduct(currentEditingId, payload);
-    if (result.success) {
-      window.showToast(`Updated "${name}" successfully.`, 'success');
-    }
+    window.irmsStorage.updateProduct(currentEditingId, payload);
   } else {
     // Add
-    const result = window.irmsStorage.addProduct(payload);
-    if (result.success) {
-      window.showToast(`Added "${name}" to inventory.`, 'success');
-    }
+    window.irmsStorage.addProduct(payload);
   }
 
   closeProductModal();
@@ -380,55 +371,6 @@ function saveProductModal() {
   renderProducts();
 }
 
-/**
- * Delete Confirmation Modal
- */
-function setupDeleteModal() {
-  const deleteModal = document.getElementById('delete_confirm_modal');
-  const confirmBtn = document.getElementById('delete_confirm_btn');
-  const cancelBtn = document.getElementById('delete_cancel_btn');
-  const closeBtn = document.getElementById('delete_modal_close');
-
-  if (!deleteModal) return;
-
-  const closeDelete = () => {
-    deleteModal.classList.remove('open');
-    document.body.classList.remove('modal-open');
-    currentDeletingId = null;
-  };
-
-  if (cancelBtn) cancelBtn.addEventListener('click', closeDelete);
-  if (closeBtn) closeBtn.addEventListener('click', closeDelete);
-
-  deleteModal.addEventListener('click', (e) => {
-    if (e.target === deleteModal) closeDelete();
-  });
-
-  if (confirmBtn) {
-    confirmBtn.addEventListener('click', () => {
-      if (!currentDeletingId) return;
-      const product = window.irmsStorage.getProductById(currentDeletingId);
-      const name = product ? product.name : 'Product';
-      window.irmsStorage.deleteProduct(currentDeletingId);
-      closeDelete();
-      renderProducts();
-      window.showToast(`Deleted "${name}".`, 'info');
-    });
-  }
-}
-
-function openDeleteConfirmModal(id) {
-  currentDeletingId = id;
-  const product = window.irmsStorage.getProductById(id);
-  const modal = document.getElementById('delete_confirm_modal');
-  const nameEl = document.getElementById('delete_product_target_name');
-
-  if (!modal) return;
-  if (nameEl) nameEl.textContent = product ? product.name : 'this item';
-
-  modal.classList.add('open');
-  document.body.classList.add('modal-open');
-}
 
 function escapeHtml(str) {
   if (!str) return '';

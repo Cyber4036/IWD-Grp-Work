@@ -4,23 +4,10 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  setupNavbarActiveState();
   setupHeaderSession();
   setupLoginForm();
   setupRegisterForm();
 });
-
-function setupNavbarActiveState() {
-  const currentPath = window.location.pathname.toLowerCase();
-  const navLinks = document.querySelectorAll('.navbar a');
-
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href').toLowerCase();
-    if (currentPath.endsWith(href) || (href === 'index.html' && (currentPath.endsWith('/') || currentPath === ''))) {
-      link.classList.add('active');
-    }
-  });
-}
 
 function setupHeaderSession() {
   const session = window.irmsStorage ? window.irmsStorage.getSession() : null;
@@ -57,7 +44,6 @@ function setupHeaderSession() {
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => {
         window.irmsStorage.clearSession();
-        window.showToast('You have signed out.', 'info');
         setTimeout(() => {
           window.location.href = 'index.html';
         }, 400);
@@ -94,7 +80,6 @@ function setupLoginForm() {
     }
 
     showAlert(alertBox, 'Welcome back, ' + result.user.fullName + '! Redirecting...', 'success');
-    window.showToast('Logged in successfully!', 'success');
 
     setTimeout(() => {
       window.location.href = 'products.html';
@@ -149,7 +134,6 @@ function setupRegisterForm() {
     }
 
     showAlert(alertBox, 'Account created successfully! Redirecting to products...', 'success');
-    window.showToast('Account created! Welcome to IRMS.', 'success');
 
     setTimeout(() => {
       window.location.href = 'products.html';
