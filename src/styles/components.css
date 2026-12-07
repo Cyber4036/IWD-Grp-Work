@@ -1,0 +1,464 @@
+/* ==========================================================================
+   EDITORIAL NEO-BRUTALIST COMPONENTS & EXERCISE WORKSPACE STYLES
+   ========================================================================== */
+
+/* --- Primary & Secondary Brutalist Buttons --- */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  background-color: var(--accent-primary);
+  color: var(--ink);
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.brutal-btn--dark {
+  background-color: var(--ink);
+  color: var(--ink-on-dark);
+}
+
+.brutal-btn--white {
+  background-color: var(--bg-surface);
+  color: var(--ink);
+}
+
+/* --- Exercise Card Frame (Used on Section Pages) --- */
+.exercise-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.exercise-card {
+  background-color: var(--bg-surface);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 1.5rem;
+}
+
+.exercise-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-muted);
+  border-bottom: var(--border-thick);
+}
+
+.exercise-card-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.q-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--accent-signal);
+  color: var(--ink-on-dark);
+  border: var(--border-thin);
+  flex-shrink: 0;
+}
+
+.exercise-card-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.exercise-card-prompt {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.source-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.exercise-stage {
+  padding: 1.5rem;
+}
+
+/* Harmonized baseline styling for student components inside .exercise-stage
+   without using !important so intentional inline styles (e.g. Q3 Button, Q8 HoverBox) still work */
+.exercise-stage h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.exercise-stage h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.exercise-stage h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.exercise-stage button {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  margin-right: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.exercise-stage button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.exercise-stage button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.exercise-stage input:not([type="checkbox"]):not([type="radio"]),
+.exercise-stage select,
+.exercise-stage textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.75rem;
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.exercise-stage input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--ink);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.exercise-stage form {
+  max-width: 100%;
+}
+
+.exercise-stage .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* Q4 Profilecard */
+.profile-card {
+  display: inline-block;
+  min-width: 260px;
+  max-width: 100%;
+  padding: 1.15rem 1.35rem;
+  background-color: var(--bg-canvas);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card h2 {
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  border-bottom: var(--border-thin);
+  padding-bottom: 0.35rem;
+}
+
+.profile-card p {
+  margin: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+/* --- Section 4: Routing Sandbox Frame & Navbar (Q16–Q20) --- */
+.routing-browser-frame {
+  background-color: var(--bg-surface);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-md);
+}
+
+.browser-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-muted);
+  border-bottom: var(--border-thick);
+}
+
+.chrome-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.chrome-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background-color: var(--bg-surface);
+}
+
+.chrome-dot--red {
+  background-color: var(--accent-signal);
+}
+
+.chrome-dot--yellow {
+  background-color: var(--accent-primary);
+}
+
+.chrome-url {
+  flex: 1 1 220px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--bg-surface);
+  border: var(--border-thin);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.chrome-quick-tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.routing-viewport {
+  min-height: 360px;
+}
+
+.routing-outlet-pad {
+  padding: 1.5rem 2rem 2rem;
+}
+
+/* Navbar from routing/Navbar.jsx */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-ink);
+  color: var(--ink-on-dark);
+  border-bottom: var(--border-thick);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.nav-links a:hover {
+  border-color: var(--accent-primary);
+}
+
+.nav-links a.active {
+  background-color: var(--accent-primary);
+  color: var(--ink);
+  border-color: var(--accent-primary);
+}
+
+/* --- Section 6: Registration Forms (Q26–Q30) --- */
+.form-card {
+  max-width: 680px;
+  background-color: var(--bg-surface);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+
+.form-card h2 {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  padding-bottom: 0.65rem;
+  border-bottom: var(--border-thin);
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin-block-end: 1.15rem;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hint {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  padding: 0.625rem 0.75rem;
+  min-height: 46px;
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent-cobalt);
+  outline-offset: 2px;
+  background-color: var(--bg-surface);
+}
+
+.error-msg {
+  display: none;
+  color: var(--accent-error);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-block-start: 0.25rem;
+}
+
+.field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--accent-error);
+  background-color: #fff5f5;
+}
+
+.field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+.field :is(input, select, textarea):user-valid {
+  border-color: var(--accent-valid);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.form-actions button {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+}
+
+.form-actions button[type="submit"] {
+  background-color: var(--accent-primary);
+  color: var(--ink);
+}
+
+.form-actions button[type="button"] {
+  background-color: var(--bg-surface);
+  color: var(--ink);
+}
+
+.form-actions button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.submit-status {
+  margin-block-start: 1.15rem;
+  padding: 0.9rem 1rem;
+  background-color: #eefbf3;
+  border: 2px solid var(--accent-valid);
+  font-size: 0.92rem;
+}
+
+.submit-status pre {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}

@@ -1,0 +1,45 @@
+/* ==========================================================================
+   SWISS BRUTALISM / EDITORIAL NEO-BRUTALISM DESIGN TOKENS
+   Edit values here to adapt palette, typography, borders, or shadows globally.
+   ========================================================================== */
+
+:root {
+  /* Palette: Archival Swiss Paper + Ink + Signal Accents */
+  --bg-canvas: #f4f4ef;
+  --bg-surface: #ffffff;
+  --bg-muted: #e8e8e0;
+  --bg-ink: #0a0a0a;
+
+  --ink: #0a0a0a;
+  --ink-muted: #4b4b45;
+  --ink-on-dark: #ffffff;
+
+  /* High-Contrast Functional Accents */
+  --accent-primary: #ffdf00;   /* Signal Yellow */
+  --accent-signal: #ff3b1d;    /* Swiss Vermilion */
+  --accent-cobalt: #0047ff;    /* Editorial Cobalt */
+  --accent-valid: #0f7b3f;     /* Forest Green */
+  --accent-error: #d92014;     /* High-contrast Red */
+
+  /* Compatibility token used by Q_23.jsx */
+  --border: var(--ink);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Borders & Geometry (Strict 0px Swiss corners) */
+  --radius: 0px;
+  --border-thin: 2px solid var(--ink);
+  --border-thick: 3px solid var(--ink);
+
+  /* Hard Offset Shadows (Zero Blur) */
+  --shadow-xs: 2px 2px 0px 0px var(--ink);
+  --shadow-sm: 4px 4px 0px 0px var(--ink);
+  --shadow-md: 6px 6px 0px 0px var(--ink);
+
+  /* Spacing & Layout */
+  --sidebar-width: 296px;
+  --content-max: 1080px;
+}
