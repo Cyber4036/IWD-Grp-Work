@@ -5,13 +5,12 @@ function HoverBox() {
 
   return (
     <div
+      className="hover-box"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{
-        backgroundColor: isHovered ? "blue" : "grey",
-        padding: 40,
-        width: 200,
-        textAlign: "center",
+        backgroundColor: isHovered ? "var(--accent)" : "var(--bg-concrete)",
+        color: isHovered ? "var(--ink-inverse)" : "var(--ink)",
       }}
     >
       Hover over me

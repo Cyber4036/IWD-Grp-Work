@@ -16,7 +16,7 @@ function HobbyCheckboxes() {
     <div>
       <h3>Choose your hobbies</h3>
       {options.map((option) => (
-        <label key={option} style={{ display: "block" }}>
+        <label key={option} className="checkbox-label">
           <input
             type="checkbox"
             checked={selected.includes(option)}

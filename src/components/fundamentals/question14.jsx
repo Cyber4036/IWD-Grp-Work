@@ -25,7 +25,7 @@ function MultiStepForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 10, width: 280 }}>
+    <form onSubmit={handleSubmit} className="stack-form">
       <h3>Step {step} of 3</h3>
 
       {step === 1 && (
@@ -49,7 +49,7 @@ function MultiStepForm() {
         </>
       )}
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div className="row">
         {step > 1 && <button type="button" onClick={back}>Back</button>}
         {step < 3 && <button type="button" onClick={next}>Next</button>}
         {step === 3 && <button type="submit">Submit</button>}

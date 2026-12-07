@@ -41,15 +41,15 @@ function ValidatedForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 8, width: 280 }}>
+    <form onSubmit={handleSubmit} noValidate className="stack-form">
       <input name="email" placeholder="Email" value={form.email} onChange={handleChange} />
-      {errors.email && <span style={{ color: "red" }}>{errors.email}</span>}
+      {errors.email && <span className="msg-error">{errors.email}</span>}
 
       <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
-      {errors.password && <span style={{ color: "red" }}>{errors.password}</span>}
+      {errors.password && <span className="msg-error">{errors.password}</span>}
 
       <button type="submit">Submit</button>
-      {success && <p style={{ color: "green" }}>Form submitted successfully!</p>}
+      {success && <p className="msg-success">Form submitted successfully!</p>}
     </form>
   );
 }

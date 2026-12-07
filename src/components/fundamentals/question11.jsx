@@ -13,8 +13,8 @@ function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 10, width: 250 }}>
-      <h2>Login</h2>
+    <form onSubmit={handleSubmit} className="stack-form">
+      <h3>Login</h3>
       <input
         type="text"
         name="username"

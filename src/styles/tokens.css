@@ -1,45 +1,40 @@
 /* ==========================================================================
-   SWISS BRUTALISM / EDITORIAL NEO-BRUTALISM DESIGN TOKENS
-   Edit values here to adapt palette, typography, borders, or shadows globally.
+   SWISS INTERNATIONAL / EDITORIAL BRUTALIST TOKENS
+   Palette: Archival Paper + Concrete + Carbon Ink + International Klein Blue
    ========================================================================== */
 
 :root {
-  /* Palette: Archival Swiss Paper + Ink + Signal Accents */
-  --bg-canvas: #f4f4ef;
+  --bg-page: #f4f4f0;
   --bg-surface: #ffffff;
-  --bg-muted: #e8e8e0;
-  --bg-ink: #0a0a0a;
+  --bg-concrete: #e9e8e2;
+  --bg-ink: #111111;
 
-  --ink: #0a0a0a;
-  --ink-muted: #4b4b45;
-  --ink-on-dark: #ffffff;
+  --ink: #111111;
+  --ink-muted: #55554f;
+  --ink-inverse: #ffffff;
 
-  /* High-Contrast Functional Accents */
-  --accent-primary: #ffdf00;   /* Signal Yellow */
-  --accent-signal: #ff3b1d;    /* Swiss Vermilion */
-  --accent-cobalt: #0047ff;    /* Editorial Cobalt */
-  --accent-valid: #0f7b3f;     /* Forest Green */
-  --accent-error: #d92014;     /* High-contrast Red */
+  /* Distinct Swiss Accent: International Klein Blue + Surgical Signals */
+  --accent: #002fa7;
+  --accent-hover: #00227a;
+  --signal-error: #c8231a;
+  --signal-valid: #0d6e3d;
+  --bg-error-subtle: #fdf2f2;
+  --bg-valid-subtle: #effaf3;
 
-  /* Compatibility token used by Q_23.jsx */
+  /* Structural Rules (Zero blur, zero cartoon shadows, 0px corners) */
+  --rule-hairline: 1px solid var(--ink);
+  --rule-heavy: 2px solid var(--ink);
+  --rule-thick: 3px solid var(--ink);
   --border: var(--ink);
+  --radius: 0px;
 
   /* Typography */
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Borders & Geometry (Strict 0px Swiss corners) */
-  --radius: 0px;
-  --border-thin: 2px solid var(--ink);
-  --border-thick: 3px solid var(--ink);
-
-  /* Hard Offset Shadows (Zero Blur) */
-  --shadow-xs: 2px 2px 0px 0px var(--ink);
-  --shadow-sm: 4px 4px 0px 0px var(--ink);
-  --shadow-md: 6px 6px 0px 0px var(--ink);
-
-  /* Spacing & Layout */
-  --sidebar-width: 296px;
-  --content-max: 1080px;
+  /* Fluid Scale */
+  --text-num: clamp(2rem, 3.2vw, 2.75rem);
+  --text-h1: clamp(1.9rem, 3.6vw, 3rem);
+  --text-h2: clamp(1.15rem, 1.8vw, 1.45rem);
 }

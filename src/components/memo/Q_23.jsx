@@ -16,15 +16,7 @@ export default function QuestHeavyCalc() {
   const isDark = theme === 'dark';
 
   return (
-    <div
-      style={{
-        padding: '12px',
-        borderRadius: '6px',
-        background: isDark ? '#111827' : '#ffffff',
-        color: isDark ? '#f3f4f6' : '#111827',
-        border: '1px solid var(--border)',
-      }}
-    >
+    <div className={`theme-panel${isDark ? ' is-dark' : ''}`}>
       <div className="row">
         {/* Toggling theme skips HeavyCalculation completely */}
         <button onClick={() => setTheme(t => (t === 'light' ? 'dark' : 'light'))}>
