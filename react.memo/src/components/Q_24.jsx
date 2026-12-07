@@ -8,7 +8,10 @@ const TodoList = memo(function TodoList({ todos, onToggle }) {
         <li
           key={todo.id}
           onClick={() => onToggle(todo.id)}
-          style={{ textDecoration: todo.done ? 'line-through' : 'none' }}
+          style={{
+            textDecoration: todo.done ? 'line-through' : 'none',
+            cursor: 'pointer',
+          }}
         >
           {todo.text}
         </li>
@@ -37,8 +40,12 @@ export default function TodoApp() {
 
   return (
     <div>
-      <form onSubmit={handleAdd}>
-        <input value={text} onChange={(e) => setText(e.target.value)} />
+      <form className="row" onSubmit={handleAdd}>
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Add a todo..."
+        />
         <button type="submit">Add</button>
       </form>
       <TodoList todos={todos} onToggle={handleToggle} />

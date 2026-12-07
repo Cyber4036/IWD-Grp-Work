@@ -10,7 +10,9 @@ export default function Parent() {
 
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>Parent Count: {count}</button>
+      <div className="row">
+        <button onClick={() => setCount(c => c + 1)}>Parent Count: {count}</button>
+      </div>
       {/* Does not re-render when count changes because "label" never changes */}
       <Child label="Static Title" />
     </div>

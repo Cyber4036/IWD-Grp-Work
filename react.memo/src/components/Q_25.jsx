@@ -2,7 +2,7 @@ import { useState, useEffect, memo } from 'react';
 
 const StaticHeader = memo(function StaticHeader() {
   console.log('StaticHeader rendered');
-  return <header><h1>Dashboard</h1></header>;
+  return <header><h3>Dashboard</h3></header>;
 });
 
 const StaticFooter = memo(function StaticFooter() {

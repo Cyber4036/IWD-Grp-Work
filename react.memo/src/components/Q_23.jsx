@@ -13,13 +13,25 @@ export default function QuestHeavyCalc() {
   const [base, setBase] = useState(5);
   const [theme, setTheme] = useState('light');
 
+  const isDark = theme === 'dark';
+
   return (
-    <div>
-      {/* Toggling theme skips HeavyCalculation completely */}
-      <button onClick={() => setTheme(t => (t === 'light' ? 'dark' : 'light'))}>
-        Theme: {theme}
-      </button>
-      <button onClick={() => setBase(b => b + 1)}>Increment Input</button>
+    <div
+      style={{
+        padding: '12px',
+        borderRadius: '6px',
+        background: isDark ? '#111827' : '#ffffff',
+        color: isDark ? '#f3f4f6' : '#111827',
+        border: '1px solid var(--border)',
+      }}
+    >
+      <div className="row">
+        {/* Toggling theme skips HeavyCalculation completely */}
+        <button onClick={() => setTheme(t => (t === 'light' ? 'dark' : 'light'))}>
+          Theme: {theme}
+        </button>
+        <button onClick={() => setBase(b => b + 1)}>Increment Input ({base})</button>
+      </div>
       <HeavyCalculation number={base} />
     </div>
   );
