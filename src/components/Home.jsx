@@ -14,6 +14,45 @@ import ValidationForm from './fundamentals/question13';
 import MultiStepForm from './fundamentals/question14';
 import HobbyCheckboxes from './fundamentals/question15';
 
+const SECTIONS = [
+  {
+    id: 'sec-components',
+    title: '1. Components',
+    range: 'Q01 – Q05',
+    items: [
+      { num: '01', title: 'Welcome & Current Date', prompt: "Functional components displaying a welcome message and today's date.", render: () => <><Welcome /><CurrentDate /></> },
+      { num: '02', title: 'Hobbies Parent & Child', prompt: 'Parent list rendering a child component per hobby.', render: () => <><h4>My Hobbies</h4><Hobbieslist /></> },
+      { num: '03', title: 'Reusable Button', prompt: 'Customizable text and color props.', bodyClass: 'row', render: () => <><Button text="click me" color="grey" /><Button text="delete" color="blue" /><Button text="submit" color="green" /></> },
+      { num: '04', title: 'Profile Card', prompt: 'Accepts name, age, and email props.', render: () => <Profilecard name="shaloom" age={20} email="john.doe@example.com" /> },
+      { num: '05', title: 'Items List (.map)', prompt: 'List of items rendered using .map().', render: () => <><h4>Items list</h4><Itemslist /></> },
+    ],
+  },
+  {
+    id: 'sec-events',
+    title: '2. Events',
+    range: 'Q06 – Q10',
+    items: [
+      { num: '06', title: 'Toggle Button', prompt: 'Toggles between "ON" and "OFF" states on click.', render: () => <ToggleButton /> },
+      { num: '07', title: 'Counter', prompt: 'Increment, decrement, and reset buttons.', render: () => <Counter /> },
+      { num: '08', title: 'Hover Box', prompt: 'Changes background color when hovered over.', render: () => <HoverBox /> },
+      { num: '09', title: 'Console Submit Form', prompt: 'Logs user input to the console when submitted.', render: () => <SimpleForm /> },
+      { num: '10', title: 'Dropdown Menu', prompt: 'Shows and hides options when clicked.', render: () => <Dropdown /> },
+    ],
+  },
+  {
+    id: 'sec-forms',
+    title: '3. Forms Handling',
+    range: 'Q11 – Q15',
+    items: [
+      { num: '11', title: 'Simple Login Form', prompt: 'Username and password fields.', render: () => <LoginForm /> },
+      { num: '12', title: 'Controlled Input', prompt: 'Displays the entered value live below the input.', render: () => <InputField /> },
+      { num: '13', title: 'Validated Form', prompt: 'Validates email format and password length.', render: () => <ValidationForm /> },
+      { num: '14', title: 'Multi-Step Form', prompt: 'Step-by-step details: personal, address, and payment.', render: () => <MultiStepForm /> },
+      { num: '15', title: 'Checkbox Group', prompt: 'Multiple checkboxes displaying selected options.', render: () => <HobbyCheckboxes /> },
+    ],
+  },
+];
+
 export default function Home() {
   return (
     <main className="page-wrap">
@@ -34,232 +73,29 @@ export default function Home() {
         </nav>
       </header>
 
-      <section id="sec-components" className="section-block">
-        <div className="section-bar">
-          <h2>1. Components</h2>
-          <span>Q01 – Q05</span>
-        </div>
+      {SECTIONS.map(({ id, title, range, items }) => (
+        <section key={id} id={id} className="section-block">
+          <div className="section-bar">
+            <h2>{title}</h2>
+            <span>{range}</span>
+          </div>
 
-        <div className="swiss-grid">
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">01</span>
-              <div>
-                <h3 className="cell-title">Welcome &amp; Current Date</h3>
-                <p className="cell-prompt">Functional components displaying a welcome message and today&apos;s date.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <Welcome />
-              <CurrentDate />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">02</span>
-              <div>
-                <h3 className="cell-title">Hobbies Parent &amp; Child</h3>
-                <p className="cell-prompt">Parent list rendering a child component per hobby.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <h4>My Hobbies</h4>
-              <Hobbieslist />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">03</span>
-              <div>
-                <h3 className="cell-title">Reusable Button</h3>
-                <p className="cell-prompt">Customizable text and color props.</p>
-              </div>
-            </div>
-            <div className="cell-body row">
-              <Button text="click me" color="grey" />
-              <Button text="delete" color="blue" />
-              <Button text="submit" color="green" />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">04</span>
-              <div>
-                <h3 className="cell-title">Profile Card</h3>
-                <p className="cell-prompt">Accepts name, age, and email props.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <Profilecard name="shaloom" age={20} email="john.doe@example.com" />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">05</span>
-              <div>
-                <h3 className="cell-title">Items List (.map)</h3>
-                <p className="cell-prompt">List of items rendered using .map().</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <h4>Items list</h4>
-              <Itemslist />
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="sec-events" className="section-block">
-        <div className="section-bar">
-          <h2>2. Events</h2>
-          <span>Q06 – Q10</span>
-        </div>
-
-        <div className="swiss-grid">
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">06</span>
-              <div>
-                <h3 className="cell-title">Toggle Button</h3>
-                <p className="cell-prompt">Toggles between &quot;ON&quot; and &quot;OFF&quot; states on click.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <ToggleButton />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">07</span>
-              <div>
-                <h3 className="cell-title">Counter</h3>
-                <p className="cell-prompt">Increment, decrement, and reset buttons.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <Counter />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">08</span>
-              <div>
-                <h3 className="cell-title">Hover Box</h3>
-                <p className="cell-prompt">Changes background color when hovered over.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <HoverBox />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">09</span>
-              <div>
-                <h3 className="cell-title">Console Submit Form</h3>
-                <p className="cell-prompt">Logs user input to the console when submitted.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <SimpleForm />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">10</span>
-              <div>
-                <h3 className="cell-title">Dropdown Menu</h3>
-                <p className="cell-prompt">Shows and hides options when clicked.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <Dropdown />
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="sec-forms" className="section-block">
-        <div className="section-bar">
-          <h2>3. Forms Handling</h2>
-          <span>Q11 – Q15</span>
-        </div>
-
-        <div className="swiss-grid">
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">11</span>
-              <div>
-                <h3 className="cell-title">Simple Login Form</h3>
-                <p className="cell-prompt">Username and password fields.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <LoginForm />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">12</span>
-              <div>
-                <h3 className="cell-title">Controlled Input</h3>
-                <p className="cell-prompt">Displays the entered value live below the input.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <InputField />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">13</span>
-              <div>
-                <h3 className="cell-title">Validated Form</h3>
-                <p className="cell-prompt">Validates email format and password length.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <ValidationForm />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">14</span>
-              <div>
-                <h3 className="cell-title">Multi-Step Form</h3>
-                <p className="cell-prompt">Step-by-step details: personal, address, and payment.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <MultiStepForm />
-            </div>
-          </article>
-
-          <article className="grid-cell">
-            <div className="cell-head">
-              <span className="cell-num">15</span>
-              <div>
-                <h3 className="cell-title">Checkbox Group</h3>
-                <p className="cell-prompt">Multiple checkboxes displaying selected options.</p>
-              </div>
-            </div>
-            <div className="cell-body">
-              <HobbyCheckboxes />
-            </div>
-          </article>
-        </div>
-      </section>
+          <div className="swiss-grid">
+            {items.map(({ num, title: itemTitle, prompt, bodyClass, render }) => (
+              <article key={num} className="grid-cell">
+                <div className="cell-head">
+                  <span className="cell-num">{num}</span>
+                  <div>
+                    <h3 className="cell-title">{itemTitle}</h3>
+                    <p className="cell-prompt">{prompt}</p>
+                  </div>
+                </div>
+                <div className={`cell-body ${bodyClass ?? ''}`.trim()}>{render()}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }
